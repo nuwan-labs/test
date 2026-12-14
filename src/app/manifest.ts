@@ -16,7 +16,6 @@ export default function manifest(): MetadataRoute.Manifest {
     icons: [
       { src: "/icons/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
       { src: "/icons/maskable.svg", sizes: "any", type: "image/svg+xml", purpose: "maskable" },
-      { src: "/apple-icon.png", sizes: "180x180", type: "image/png" },
     ],
     shortcuts: [
       { name: "Browse vehicles", url: "/vehicles", icons: [{ src: "/icons/icon.svg", sizes: "any" }] },
