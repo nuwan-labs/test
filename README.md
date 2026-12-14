@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AutoNest — Pre-owned vehicle dealership platform (UI prototype)
 
-## Getting Started
+Clickable UI prototype for a second-hand vehicle dealership (motorbikes, three-wheelers, cars — extensible to new vehicle types) with a public website, installable PWA (Android / iOS / desktop) and a staff back-office. **All data is mock data** (`src/lib/data.ts`); no backend yet.
 
-First, run the development server:
+## What's inside
+
+| Area | Routes |
+|---|---|
+| Storefront | `/` home · `/vehicles` browse & filters · `/vehicles/[id]` listing detail (inspection report, documents, leasing calculator, test drive / reserve) |
+| Sell / trade-in | `/sell` 5-step valuation wizard |
+| Finance | `/finance` leasing partners & calculator |
+| Customer | `/login` (customer OTP / staff password + MFA, passkeys) · `/account` (saved, applications, privacy center) |
+| Staff portal | `/admin` dashboard · inventory (+ schema-driven intake form) · procurement · leads kanban · sales · vehicle types · users & RBAC matrix · audit log · security center |
+| Blueprint | `/architecture` — modules, logical architecture, tech stack, NFRs, security controls, roadmap, open questions |
+
+PWA: `src/app/manifest.ts`, `public/sw.js` (offline shell, never caches `/admin`, `/account` or `/api`), install prompt, offline banner, safe-area aware bottom tab bar.
+Security headers (CSP, HSTS, frame-ancestors, etc.) are set in `next.config.ts`.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with Next.js 16 (App Router, Cache Components), React 19, Tailwind CSS v4, lucide-react.
