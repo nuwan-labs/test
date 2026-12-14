@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Search, ShieldCheck } from "lucide-react";
 import { VehiclePhoto } from "@/components/vehicle-photo";
+import { HeroMosaic } from "@/components/hero-mosaic";
 import { VehicleCard } from "@/components/vehicle-card";
 import { InstallAppCard } from "@/components/pwa";
 import { Eyebrow } from "@/components/signature";
@@ -68,11 +69,7 @@ export default async function Home() {
               ))}
             </dl>
           </div>
-          <div className="relative hidden grid-cols-2 grid-rows-[3fr_2fr] gap-px bg-brand-900 md:grid">
-            <VehiclePhoto id="v-1004" category="car" color="#ecebe6" alt="" preload sizes="(min-width: 768px) 50vw, 1px" className="col-span-2 h-full min-h-64" />
-            <VehiclePhoto id="v-2004" category="three-wheeler" color="#1f6b46" alt="" sizes="(min-width: 768px) 25vw, 1px" className="h-full min-h-40" />
-            <VehiclePhoto id="v-3002" category="bike" color="#b3262e" alt="" sizes="(min-width: 768px) 25vw, 1px" className="h-full min-h-40" />
-          </div>
+          <HeroMosaic lang={lang} t={t} />
         </div>
         <div className="road-line" aria-hidden />
       </section>

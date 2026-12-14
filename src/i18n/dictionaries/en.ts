@@ -99,6 +99,7 @@ const en = {
     heroChip: "150-point check · 7 days to change your mind",
     heroTitle: "Every vehicle has a story.",
     heroAccent: "We tell you all of it.",
+    heroInspecting: "Being inspected now",
     heroText: "Before you even ask, our mechanics check 150 points and put every scratch, repair and past owner in writing. A fair price, clean papers, and a lease answer within a day.",
     searchLabel: "Search vehicles",
     searchPlaceholder: "Try “Aqua 2017” or “Bajaj RE”",

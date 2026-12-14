@@ -10,11 +10,11 @@ export function Plate({ children, rear = false, className = "" }: { children: Re
 }
 
 /** Inspection score: square tile, Tea when ≥ 90, Marigold when ≥ 80, Lanka red below. */
-export function Stamp({ score, label, className = "" }: { score: number; label: string; className?: string }) {
+export function Stamp({ score, label, className = "", style }: { score: number; label: string; className?: string; style?: React.CSSProperties }) {
   const tone =
     score >= 90 ? "bg-brand-600 text-white" : score >= 80 ? "bg-accent-400 text-brand-950" : "bg-stamp text-white";
   return (
-    <span className={`stamp ${tone} ${className}`} aria-label={`${score}/100 ${label}`}>
+    <span className={`stamp ${tone} ${className}`} style={style} aria-label={`${score}/100 ${label}`}>
       <span className="text-xl font-semibold">{score}</span>
       <span className="mt-1 max-w-12 truncate font-mono text-[9px] uppercase">{label}</span>
     </span>
