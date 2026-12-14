@@ -49,6 +49,15 @@ const names = [
   { name: "Thirasara", verdict: "Considered", why: "“Sustainable” suits a second-hand marketplace, but it is long and hard to say in Tamil and English." },
 ];
 
+// Sinhala and Tamil are written, not translated: literal first drafts vs. what people actually say.
+const localise: { lang: "si" | "ta"; literal: string; natural: string; why: string }[] = [
+  { lang: "si", literal: "භාවිත කළ වාහන. අවංකව පරීක්ෂා කළ.", natural: "හැම වාහනයකටම කතාවක් තියෙනවා. අපි කිසිම දෙයක් හංගන්නේ නෑ.", why: "A promise in everyday spoken Sinhala, not a label in formal written Sinhala." },
+  { lang: "si", literal: "ලක්ෂ්‍ය 150ක පරීක්ෂාව · දින 7ක හුවමාරුව", natural: "තැන් 150ක පරීක්ෂාව · හිත වෙනස් වුණොත් දවස් 7ක්", why: "“තැන්” and “හිත වෙනස් වුණොත්” are how a mechanic or a friend would say it." },
+  { lang: "si", literal: "තහවුරු කළ ලේඛන", natural: "ලියකියවිලි නිරවුල්", why: "“නිරවුල්” is the word buyers already use for a clean title." },
+  { lang: "ta", literal: "பயன்படுத்திய வாகனங்கள். நேர்மையாகப் பரிசோதித்தவை.", natural: "ஒவ்வொரு வாகனத்துக்கும் ஒரு கதை உண்டு. நாங்கள் எதையும் மறைப்பதில்லை.", why: "Same idea as the Sinhala, written as natural Tamil, not a word swap." },
+  { lang: "ta", literal: "பயன்படுத்திய · காப்பீடு · வருமான உரிமம்", natural: "பாவித்த · காப்புறுதி · வருமான அனுமதிப்பத்திரம்", why: "Sri Lankan Tamil terms, as used in local classifieds and at the RMV." },
+];
+
 const voice = [
   { do: "This Aqua has 88% battery health — tested on 12 Nov.", dont: "Amazing hybrid in mint condition!!!" },
   { do: "Lease from Rs 41,200 a month over 5 years at 14.5%.", dont: "Low monthly payments available*" },
@@ -186,12 +195,12 @@ export default async function BrandBook() {
           </p>
           <div className="mt-8 divide-y divide-slate-200 border-y border-slate-200">
             {[
-              { meta: "Plex Sans Light · 60/1.1", el: <p className="text-5xl leading-[1.1] font-light sm:text-6xl">Pre-loved rides.</p> },
-              { meta: "Plex Sans SemiBold · Marigold", el: <p className="text-3xl font-semibold text-accent-600 sm:text-4xl">Honestly checked.</p> },
-              { meta: "Plex Sans Regular · 16/1.5", el: <p className="max-w-2xl">Every vehicle inspected, documents verified and priced transparently. Lease approval in 24 hours.</p> },
+              { meta: "Plex Sans Light · 60/1.1", el: <p className="text-5xl leading-[1.1] font-light sm:text-6xl">Every vehicle has a story.</p> },
+              { meta: "Plex Sans SemiBold · Marigold", el: <p className="text-3xl font-semibold text-accent-600 sm:text-4xl">We tell you all of it.</p> },
+              { meta: "Plex Sans Regular · 16/1.5", el: <p className="max-w-2xl">Before you even ask, our mechanics check 150 points and put every scratch, repair and past owner in writing.</p> },
               { meta: "Plex Mono · numbers", el: <p className="font-mono text-2xl">CMB-1004 · 96/100 · Rs 8,950,000</p> },
-              { meta: "Noto Sans Sinhala", el: <p lang="si" className="text-3xl font-light">භාවිත කළ වාහන. අවංකව පරීක්ෂා කළ.</p> },
-              { meta: "Noto Sans Tamil", el: <p lang="ta" className="text-3xl font-light">பயன்படுத்திய வாகனங்கள். நேர்மையாகப் பரிசோதித்தவை.</p> },
+              { meta: "Noto Sans Sinhala", el: <p lang="si" className="text-3xl font-light">හැම වාහනයකටම කතාවක් තියෙනවා.</p> },
+              { meta: "Noto Sans Tamil", el: <p lang="ta" className="text-3xl font-light">ஒவ்வொரு வாகனத்துக்கும் ஒரு கதை உண்டு.</p> },
             ].map((s) => (
               <div key={s.meta} className="grid gap-2 py-6 md:grid-cols-[14rem_1fr] md:items-baseline">
                 <p className="font-mono text-xs text-slate-500">{s.meta}</p>
@@ -261,6 +270,28 @@ export default async function BrandBook() {
                   <tr key={v.do}>
                     <td className="td"><span className="flex gap-2"><Check className="size-4 shrink-0 text-brand-600" aria-hidden />{v.do}</span></td>
                     <td className="td text-slate-500"><span className="flex gap-2"><X className="size-4 shrink-0 text-stamp" aria-hidden />{v.dont}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* Writing in Sinhala and Tamil */}
+        <section className="-mt-12">
+          <h3 className="text-xl">Write it, don&rsquo;t translate it</h3>
+          <p className="mt-2 max-w-2xl text-sm text-slate-600">
+            Each language gets the same idea in the words its own speakers would use. Native-speaker review is still required before launch.
+          </p>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full min-w-[640px] border border-slate-200 bg-sheet text-sm">
+              <thead><tr><th className="th">Word for word</th><th className="th">Natural</th><th className="th w-[30%]">Why</th></tr></thead>
+              <tbody>
+                {localise.map((l) => (
+                  <tr key={l.natural}>
+                    <td lang={l.lang} className="td text-slate-500"><span className="flex gap-2"><X className="size-4 shrink-0 text-stamp" aria-hidden />{l.literal}</span></td>
+                    <td lang={l.lang} className="td text-ink"><span className="flex gap-2"><Check className="size-4 shrink-0 text-brand-600" aria-hidden />{l.natural}</span></td>
+                    <td className="td text-slate-500">{l.why}</td>
                   </tr>
                 ))}
               </tbody>

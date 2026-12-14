@@ -35,7 +35,11 @@ export default async function Home() {
             <p className="flex items-center gap-2 font-mono text-xs text-accent-300">
               <BadgeCheck className="size-4" aria-hidden /> {h.heroChip}
             </p>
-            <h1 className="mt-6 text-4xl leading-[1.1] font-light sm:text-5xl lg:text-6xl">
+            <h1
+              className={`mt-6 leading-[1.1] font-light text-balance ${
+                lang === "en" ? "text-4xl sm:text-5xl lg:text-6xl" : "text-3xl sm:text-4xl lg:text-5xl"
+              }`}
+            >
               {h.heroTitle}
               <span className="block font-semibold text-accent-400">{h.heroAccent}</span>
             </h1>

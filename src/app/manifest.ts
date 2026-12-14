@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Ratha — Pre-loved vehicles, honestly checked",
+    name: "Ratha — Pre-loved vehicles, nothing hidden",
     short_name: "Ratha",
     description: "Buy, sell and finance inspected bikes, three-wheelers and cars.",
     start_url: "/?source=pwa",
