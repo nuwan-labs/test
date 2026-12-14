@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BadgeCheck, Search, ShieldCheck } from "lucide-react";
 import { VehiclePhoto } from "@/components/vehicle-photo";
-import { HeroMosaic } from "@/components/hero-mosaic";
+import { HeroMosaic, HeroStrip } from "@/components/hero-mosaic";
 import { VehicleCard } from "@/components/vehicle-card";
 import { InstallAppCard } from "@/components/pwa";
 import { Eyebrow } from "@/components/signature";
@@ -32,20 +32,23 @@ export default async function Home() {
       {/* Leadspace */}
       <section className="bg-brand-950 text-white">
         <div className="mx-auto grid max-w-7xl md:grid-cols-2">
-          <div className="min-w-0 px-4 pt-12 pb-10 md:pt-20 md:pb-16 md:pr-10">
+          <div className="flex min-w-0 flex-col px-4 pt-8 pb-8 md:pt-20 md:pb-16 md:pr-10">
             <p className="flex items-center gap-2 font-mono text-xs text-accent-300">
               <BadgeCheck className="size-4" aria-hidden /> {h.heroChip}
             </p>
             <h1
-              className={`mt-6 leading-[1.1] font-light text-balance ${
-                lang === "en" ? "text-4xl sm:text-5xl lg:text-6xl" : "text-3xl sm:text-4xl lg:text-5xl"
+              className={`mt-5 leading-[1.1] md:mt-6 font-light text-balance ${
+                lang === "en" ? "text-4xl sm:text-5xl lg:text-6xl" : "text-[1.625rem] sm:text-4xl lg:text-5xl"
               }`}
             >
               {h.heroTitle}
               <span className="block font-semibold text-accent-400">{h.heroAccent}</span>
             </h1>
-            <p className="mt-6 max-w-lg text-base text-slate-300 sm:text-lg">{h.heroText}</p>
-            <form action={href(lang, "/vehicles")} className="mt-8 flex max-w-xl" role="search">
+            <div className="mt-6 md:hidden">
+              <HeroStrip lang={lang} t={t} />
+            </div>
+            <p className="order-1 mt-6 max-w-lg text-base text-slate-300 sm:text-lg md:order-none">{h.heroText}</p>
+            <form action={href(lang, "/vehicles")} className="mt-4 flex max-w-xl md:mt-8" role="search">
               <label htmlFor="q" className="sr-only">{h.searchLabel}</label>
               <div className="relative min-w-0 flex-1">
                 <Search className="pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2 text-slate-500" aria-hidden />
@@ -60,7 +63,7 @@ export default async function Home() {
                 {h.search} <ArrowRight className="size-4" aria-hidden />
               </button>
             </form>
-            <dl className="mt-10 grid max-w-xl grid-cols-3 border-t border-white/15">
+            <dl className="order-2 mt-8 grid max-w-xl grid-cols-3 border-t border-white/15 md:order-none md:mt-10">
               {stats.map((s) => (
                 <div key={s.l} className="flex flex-col border-r border-white/15 py-4 pr-3 last:border-r-0 [&:not(:first-child)]:pl-4">
                   <dt className="order-2 text-xs text-slate-400">{s.l}</dt>
