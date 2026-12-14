@@ -3,7 +3,7 @@
 const VERSION = "v1";
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = `runtime-${VERSION}`;
-const PRECACHE = ["/", "/vehicles", "/offline", "/manifest.webmanifest", "/icons/icon-192.png"];
+const PRECACHE = ["/", "/vehicles", "/offline", "/manifest.webmanifest", "/icons/icon.svg"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
@@ -57,8 +57,8 @@ self.addEventListener("push", (event) => {
   event.waitUntil(
     self.registration.showNotification(data.title || "AutoNest", {
       body: data.body,
-      icon: "/icons/icon-192.png",
-      badge: "/icons/icon-192.png",
+      icon: "/icons/icon.svg",
+      badge: "/icons/icon.svg",
       data: { url: data.url || "/" },
     }),
   );

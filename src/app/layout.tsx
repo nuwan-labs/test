@@ -13,10 +13,6 @@ export const metadata: Metadata = {
   applicationName: "AutoNest",
   appleWebApp: { capable: true, title: "AutoNest", statusBarStyle: "default" },
   formatDetection: { telephone: false },
-  icons: {
-    icon: [{ url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" }],
-    apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
-  },
 };
 
 export const viewport: Viewport = {
