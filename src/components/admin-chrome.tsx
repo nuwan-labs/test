@@ -72,7 +72,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col bg-slate-950 p-4 lg:flex">
         <Link href="/admin" className="px-2 py-1"><Logo dark /></Link>
         <div className="mt-8 flex-1 overflow-y-auto"><Nav /></div>
-        <Link href="/" className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-slate-400 hover:text-white">
+        <Link href="/en" className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs text-slate-400 hover:text-white">
           <ExternalLink className="size-4" aria-hidden /> View public site
         </Link>
       </aside>

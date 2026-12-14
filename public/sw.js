@@ -1,9 +1,20 @@
 /* AutoNest service worker — offline shell + runtime caching (prototype).
    Production: generate with Serwist/Workbox, add push handlers, background sync for enquiries. */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = `runtime-${VERSION}`;
-const PRECACHE = ["/", "/vehicles", "/offline", "/manifest.webmanifest", "/icons/icon.svg"];
+const LOCALES = ["en", "si", "ta"];
+const PRECACHE = [
+  "/en", "/en/vehicles",
+  ...LOCALES.map((l) => `/${l}/offline`),
+  "/manifest.webmanifest", "/icons/icon.svg",
+];
+
+// Offline fallback in the language the visitor was browsing.
+const offlineLocale = (path) => {
+  const seg = path.split("/")[1];
+  return LOCALES.includes(seg) ? seg : "en";
+};
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
@@ -23,10 +34,10 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   // Never cache the staff portal or API responses (may contain PII).
-  if (url.pathname.startsWith("/admin") || url.pathname.startsWith("/api") || url.pathname.startsWith("/account")) return;
+  if (/^\/(admin|api)(\/|$)/.test(url.pathname) || /^\/[a-z]{2}\/account(\/|$)/.test(url.pathname)) return;
 
   // Static assets: cache-first
-  if (url.pathname.startsWith("/_next/static") || url.pathname.startsWith("/icons")) {
+  if (url.pathname.startsWith("/_next/static") || url.pathname.startsWith("/_next/image") || url.pathname.startsWith("/icons")) {
     event.respondWith(
       caches.match(req).then((hit) => hit || fetch(req).then((res) => {
         const copy = res.clone();
@@ -46,7 +57,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(RUNTIME).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((hit) => hit || caches.match("/offline"))),
+        .catch(() => caches.match(req).then((hit) => hit || caches.match(`/${offlineLocale(url.pathname)}/offline`))),
     );
   }
 });

@@ -10,7 +10,7 @@
   --color-brand-900: #142c66;
   --color-accent-400: #ffb020;
   --color-accent-500: #f59e0b;
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans), var(--font-sinhala), var(--font-tamil), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -57,4 +57,11 @@ body {
 }
 @utility td {
   @apply px-4 py-3 text-sm text-slate-700;
+}
+
+/* Sinhala and Tamil have tall stacked vowel signs: give body text a little more room. */
+:lang(si),
+:lang(ta) {
+  line-height: 1.6;
+  overflow-wrap: break-word;
 }

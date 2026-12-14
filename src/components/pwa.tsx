@@ -18,7 +18,7 @@ function subscribeOnline(cb: () => void) {
 }
 
 /** Registers the service worker and shows an offline banner. Mounted once in the root layout. */
-export function PwaRegister() {
+export function PwaRegister({ offlineText }: { offlineText: string }) {
   const online = useSyncExternalStore(
     subscribeOnline,
     () => navigator.onLine,
@@ -39,14 +39,13 @@ export function PwaRegister() {
       role="status"
       className="fixed inset-x-0 top-0 z-[60] flex items-center justify-center gap-2 bg-slate-900 px-4 py-2 text-sm text-white"
     >
-      <WifiOff className="size-4" aria-hidden /> You&apos;re offline — showing saved pages.
-      Enquiries will sync when you reconnect.
+      <WifiOff className="size-4 shrink-0" aria-hidden /> {offlineText}
     </div>
   );
 }
 
 /** Install CTA: native prompt on Android/Chromium, instructions on iOS Safari. */
-export function InstallAppCard() {
+export function InstallAppCard({ t }: { t: { title: string; ios: string; other: string; install: string; dismiss: string } }) {
   const [deferred, setDeferred] = useState<BeforeInstallPromptEvent | null>(null);
   const [dismissed, setDismissed] = useState(false);
   const [platform, setPlatform] = useState<"ios" | "other" | "installed">("other");
@@ -74,11 +73,9 @@ export function InstallAppCard() {
         <Download className="size-5" aria-hidden />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="font-semibold text-slate-900">Get the AutoNest app</p>
+        <p className="font-semibold text-slate-900">{t.title}</p>
         <p className="text-sm text-slate-600">
-          {platform === "ios"
-            ? "Tap the Share button in Safari, then “Add to Home Screen”. Works offline, with price-drop alerts."
-            : "Install on Android, iOS or desktop — no app store needed. Saved searches, offline browsing and price-drop alerts."}
+          {platform === "ios" ? t.ios : t.other}
         </p>
         {deferred && (
           <button
@@ -88,12 +85,12 @@ export function InstallAppCard() {
               setDeferred(null);
             }}
           >
-            Install app
+            {t.install}
           </button>
         )}
       </div>
       <button
-        aria-label="Dismiss"
+        aria-label={t.dismiss}
         className="btn-ghost -m-2 p-2"
         onClick={() => setDismissed(true)}
       >

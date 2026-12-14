@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { Eye, EyeOff, MoreHorizontal } from "lucide-react";
 import { StatusChip } from "@/components/status";
-import { VehicleArt } from "@/components/vehicle-art";
+import { VehiclePhoto } from "@/components/vehicle-photo";
 import { formatKm, formatLKR, vehicleTitle, type Vehicle, type VehicleStatus } from "@/lib/data";
 
 const tabs: (VehicleStatus | "All")[] = ["All", "Draft", "Inspection", "Reconditioning", "Listed", "Reserved", "Sold"];
@@ -84,10 +84,10 @@ export function InventoryTable({ rows }: { rows: Vehicle[] }) {
                   </td>
                   <td className="td">
                     <div className="flex items-center gap-3">
-                      <VehicleArt category={v.category} color={v.colorHex} className="h-10 w-16 shrink-0 rounded-md" />
+                      <VehiclePhoto id={v.id} category={v.category} color={v.colorHex} alt="" sizes="64px" className="h-10 w-16 shrink-0 rounded-md" />
                       <div>
                         <p className="font-medium text-slate-900">
-                          {v.status === "Listed" || v.status === "Reserved" ? <Link href={`/vehicles/${v.id}`} className="hover:underline">{vehicleTitle(v)}</Link> : vehicleTitle(v)}
+                          {v.status === "Listed" || v.status === "Reserved" ? <Link href={`/en/vehicles/${v.id}`} className="hover:underline">{vehicleTitle(v)}</Link> : vehicleTitle(v)}
                         </p>
                         <p className="font-mono text-xs text-slate-500">{v.stockNo} · {v.regNo}</p>
                       </div>

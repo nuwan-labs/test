@@ -32,6 +32,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Two root layouts (/[lang] storefront, /admin staff portal) need a global 404 for unmatched URLs.
+  experimental: { globalNotFound: true },
   turbopack: {
     rules: {
       "*.css": {
