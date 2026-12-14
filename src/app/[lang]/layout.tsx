@@ -14,16 +14,16 @@ export function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getDictionary();
   return {
-    title: { default: t.meta.title, template: "%s · AutoNest" },
+    title: { default: t.meta.title, template: "%s · Ratha" },
     description: t.meta.description,
-    applicationName: "AutoNest",
-    appleWebApp: { capable: true, title: "AutoNest", statusBarStyle: "default" },
+    applicationName: "Ratha",
+    appleWebApp: { capable: true, title: "Ratha", statusBarStyle: "default" },
     formatDetection: { telephone: false },
   };
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1f55d6",
+  themeColor: "#031c15",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",

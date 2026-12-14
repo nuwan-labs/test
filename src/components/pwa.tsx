@@ -69,7 +69,7 @@ export function InstallAppCard({ t }: { t: { title: string; ios: string; other: 
 
   return (
     <div className="card relative flex items-start gap-4 p-4">
-      <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-brand-600 text-white">
+      <div className="grid size-12 shrink-0 place-items-center bg-brand-600 text-white">
         <Download className="size-5" aria-hidden />
       </div>
       <div className="min-w-0 flex-1">

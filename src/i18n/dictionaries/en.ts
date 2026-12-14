@@ -1,7 +1,7 @@
 // English is the source dictionary: its shape defines the `Dictionary` type that si.ts and ta.ts must match.
 const en = {
   meta: {
-    title: "AutoNest — Certified pre-owned bikes, three-wheelers & cars",
+    title: "Ratha — Pre-loved bikes, three-wheelers & cars, honestly checked",
     description: "Buy, sell and finance inspected second-hand motorbikes, three-wheelers and cars. UI prototype.",
   },
   currency: "Rs",
@@ -14,14 +14,14 @@ const en = {
     saved: "Saved vehicles",
     signIn: "Sign in",
     account: "Account",
-    homeAria: "AutoNest home",
+    homeAria: "Ratha home",
     mainAria: "Main",
     appAria: "App",
     language: "Language",
     tabs: { home: "Home", browse: "Browse", sell: "Sell", finance: "Finance", account: "Account" },
   },
   footer: {
-    tagline: "Certified pre-owned bikes, three-wheelers and cars. 5 branches island-wide.",
+    tagline: "Pre-loved bikes, three-wheelers and cars — every one inspected, every document verified. 5 branches island-wide.",
     buy: "Buy",
     company: "Company",
     sellYours: "Sell your vehicle",
@@ -32,7 +32,8 @@ const en = {
     cookies: "Cookie preferences",
     vuln: "Report a vulnerability",
     credits: "Photo credits",
-    disclaimer: "UI prototype — mock data only. © 2026 AutoNest (placeholder brand).",
+    brand: "Brand book",
+    disclaimer: "UI prototype — mock data only. © 2026 Ratha (working name).",
   },
   values: {
     category: {
@@ -90,12 +91,14 @@ const en = {
     health: "health",
   },
   card: {
+    checked: "checked",
     lease: "or ~{amount}/mo lease",
     photoAlt: "{title} — representative photo",
   },
   home: {
     heroChip: "150-point inspected · 7-day exchange",
-    heroTitle: "Pre-owned bikes, three-wheelers & cars you can trust.",
+    heroTitle: "Pre-loved rides.",
+    heroAccent: "Honestly checked.",
     heroText: "Every vehicle inspected, documents verified and priced transparently. Lease approval in 24 hours.",
     searchLabel: "Search vehicles",
     searchPlaceholder: "Try “Aqua 2017” or “Bajaj RE”",
@@ -109,7 +112,7 @@ const en = {
     featured: "Featured this week",
     featuredSub: "Hand-picked, certified and ready to drive away.",
     browse: "Browse inventory",
-    why: "Why buy from AutoNest",
+    why: "Why buy from Ratha",
     props: [
       { t: "150-point inspection", d: "Engine, chassis, electrics and hybrid battery health — full report on every listing." },
       { t: "Verified documents", d: "Registration (CR), revenue licence, insurance and ownership history checked before listing." },
@@ -354,7 +357,7 @@ const en = {
     cta: "Browse available vehicles",
   },
   pwa: {
-    title: "Get the AutoNest app",
+    title: "Get the Ratha app",
     ios: "Tap the Share button in Safari, then “Add to Home Screen”. Works offline, with price-drop alerts.",
     other: "Install on Android, iOS or desktop — no app store needed. Saved searches, offline browsing and price-drop alerts.",
     install: "Install app",

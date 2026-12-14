@@ -1,10 +1,10 @@
-import { Geist, Geist_Mono, Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Noto_Sans_Sinhala, Noto_Sans_Tamil } from "next/font/google";
 
-// Self-hosted at build time by next/font (CSP font-src 'self' stays intact).
-// Sinhala/Tamil faces are not preloaded: the browser fetches them only when those glyphs render (unicode-range).
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Carbon-style type: IBM Plex Sans (variable weight) + IBM Plex Mono, self-hosted by next/font (CSP font-src 'self').
+// Plex has no Sinhala/Tamil, so Noto fills those glyphs; they are not preloaded and only load when used (unicode-range).
+const plexSans = IBM_Plex_Sans({ variable: "--font-plex-sans", subsets: ["latin"], weight: "variable" });
+const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "500", "600"] });
 const notoSinhala = Noto_Sans_Sinhala({ variable: "--font-sinhala", subsets: ["sinhala"], preload: false });
 const notoTamil = Noto_Sans_Tamil({ variable: "--font-tamil", subsets: ["tamil"], preload: false });
 
-export const fontVariables = [geistSans, geistMono, notoSinhala, notoTamil].map((f) => f.variable).join(" ");
+export const fontVariables = [plexSans, plexMono, notoSinhala, notoTamil].map((f) => f.variable).join(" ");

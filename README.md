@@ -1,4 +1,4 @@
-# AutoNest — Pre-owned vehicle dealership platform (UI prototype)
+# Ratha — Pre-owned vehicle dealership platform (UI prototype)
 
 Clickable UI prototype for a second-hand vehicle dealership (motorbikes, three-wheelers, cars — extensible to new vehicle types) with a public website, installable PWA (Android / iOS / desktop) and a staff back-office. **All data is mock data** (`src/lib/data.ts`); no backend yet.
 
@@ -13,11 +13,18 @@ Clickable UI prototype for a second-hand vehicle dealership (motorbikes, three-w
 | Staff portal | `/admin` dashboard · inventory (+ schema-driven intake form) · procurement · leads kanban · sales · vehicle types · users & RBAC matrix · audit log · security center |
 | Blueprint | `/architecture` — modules, logical architecture, tech stack, NFRs, security controls, roadmap, open questions (English) |
 | Photo credits | `/credits` — source, author and licence for every listing photo |
+| Brand book | `/brand` — name, mark, palette, type, signature elements, voice (English) |
 
 Storefront routes live under `/[lang]` (shown above without the prefix).
 
 PWA: `src/app/manifest.ts`, `public/sw.js` (offline shell, never caches `/admin`, `/account` or `/api`), install prompt, offline banner, safe-area aware bottom tab bar.
 Security headers (CSP, HSTS, frame-ancestors, etc.) are set in `next.config.ts`.
+
+### Brand & theme
+
+- **Ratha** (working name): රථ = vehicle in Sinhala, ரதம் = chariot in Tamil. The mark is a wheel with a Marigold inspection tick. Trademark, `.lk` domain and social-handle checks are still open; brand values live in `src/lib/brand.ts` and the dictionaries.
+- The UI follows the open-source **Carbon** design language (2x grid, flat tiles, square corners, 48px controls, IBM Plex Sans / Mono) with a custom palette in place of IBM blue: **Tea** (interactive), **Marigold** (highlight), **Graphite** (green-tinted neutrals) and **Lanka red** (errors). No IBM logos, colours or product names are used.
+- Tokens are in `src/app/globals.css` (`brand-*` = Tea, `accent-*` = Marigold, `slate-*` = Graphite; all radii are 0). Signature components (number plate, score tile, overline, structured list) are in `src/components/signature.tsx`.
 
 ### Languages (English · සිංහල · தமிழ்)
 

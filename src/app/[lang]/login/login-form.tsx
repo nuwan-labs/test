@@ -29,7 +29,7 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
           className="mt-6 space-y-4"
           onSubmit={(e) => { e.preventDefault(); setStep("mfa"); }}
         >
-          <h1 className="text-xl font-bold">{who === "customer" ? t.welcome : t.staffTitle}</h1>
+          <h1 className="text-2xl font-light">{who === "customer" ? t.welcome : t.staffTitle}</h1>
           {who === "customer" ? (
             <label className="block"><span className="label">{t.mobile}</span>
               <input required className="input" type="tel" autoComplete="tel" placeholder="+94 7X XXX XXXX" />
@@ -37,7 +37,7 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
           ) : (
             <>
               <label className="block"><span className="label">{t.email}</span>
-                <input required className="input" type="email" autoComplete="username" placeholder="you@autonest.lk" />
+                <input required className="input" type="email" autoComplete="username" placeholder="you@ratha.example" />
               </label>
               <label className="block"><span className="label">{t.password}</span>
                 <input required className="input" type="password" autoComplete="current-password" minLength={12} />
@@ -54,7 +54,7 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
           </button>
           {who === "customer" && (
             <button type="button" className="btn-secondary w-full">
-              <span className="font-bold text-[#4285f4]">G</span> {t.google}
+              <span className="font-semibold text-[#4285f4]">G</span> {t.google}
             </button>
           )}
           {who === "staff" && (
@@ -71,7 +71,7 @@ export function LoginForm({ lang, t }: { lang: Locale; t: Dictionary["login"] })
           <div className="grid size-12 place-items-center rounded-xl bg-brand-50 text-brand-600">
             {who === "staff" ? <ShieldCheck className="size-6" aria-hidden /> : <Smartphone className="size-6" aria-hidden />}
           </div>
-          <h1 className="text-xl font-bold">{who === "staff" ? t.mfaTitle : t.otpTitle}</h1>
+          <h1 className="text-2xl font-light">{who === "staff" ? t.mfaTitle : t.otpTitle}</h1>
           <p className="text-sm text-slate-600">
             {who === "staff" ? t.mfaText : t.otpText}
           </p>

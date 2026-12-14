@@ -15,7 +15,7 @@ export default function SalesPage() {
       </PageHeader>
       <div className="grid gap-4 sm:grid-cols-4">
         {[["Open deals", "3"], ["Awaiting finance", "1"], ["Transfers pending", "4"], ["Receivables", "Rs 6.1M"]].map(([t, v]) => (
-          <div key={t} className="card p-4"><p className="text-xs text-slate-500">{t}</p><p className="text-xl font-bold">{v}</p></div>
+          <div key={t} className="card p-4"><p className="text-xs text-slate-500">{t}</p><p className="text-xl font-semibold">{v}</p></div>
         ))}
       </div>
       <div className="card mt-6 overflow-x-auto">

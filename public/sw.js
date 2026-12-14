@@ -1,6 +1,6 @@
-/* AutoNest service worker — offline shell + runtime caching (prototype).
+/* Ratha service worker — offline shell + runtime caching (prototype).
    Production: generate with Serwist/Workbox, add push handlers, background sync for enquiries. */
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = `runtime-${VERSION}`;
 const LOCALES = ["en", "si", "ta"];
@@ -66,7 +66,7 @@ self.addEventListener("push", (event) => {
   if (!event.data) return;
   const data = event.data.json();
   event.waitUntil(
-    self.registration.showNotification(data.title || "AutoNest", {
+    self.registration.showNotification(data.title || "Ratha", {
       body: data.body,
       icon: "/icons/icon.svg",
       badge: "/icons/icon.svg",

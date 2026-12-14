@@ -40,7 +40,7 @@ export default function LeadsPage() {
                           <Clock className="size-3.5" aria-hidden /> {l.ageHours < 24 ? `${l.ageHours}h` : `${Math.round(l.ageHours / 24)}d`}{late && " · SLA"}
                         </span>
                         {l.financing && <span className="flex items-center gap-1 text-brand-700"><Banknote className="size-3.5" aria-hidden />Lease</span>}
-                        <span className="grid size-6 place-items-center rounded-full bg-slate-200 text-[10px] font-bold" title={l.owner}>
+                        <span className="grid size-6 place-items-center rounded-full bg-slate-200 text-[10px] font-semibold" title={l.owner}>
                           {l.owner === "Unassigned" ? "?" : l.owner[0]}
                         </span>
                       </div>

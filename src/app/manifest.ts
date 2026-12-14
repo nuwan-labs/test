@@ -3,15 +3,15 @@ import type { MetadataRoute } from "next";
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "AutoNest — Pre-owned vehicles",
-    short_name: "AutoNest",
+    name: "Ratha — Pre-loved vehicles, honestly checked",
+    short_name: "Ratha",
     description: "Buy, sell and finance inspected bikes, three-wheelers and cars.",
     start_url: "/?source=pwa",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#f6f7f9",
-    theme_color: "#1f55d6",
+    background_color: "#f3f5f4",
+    theme_color: "#031c15",
     categories: ["shopping", "business"],
     icons: [
       { src: "/icons/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },

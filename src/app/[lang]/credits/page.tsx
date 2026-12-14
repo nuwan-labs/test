@@ -13,7 +13,7 @@ export default async function CreditsPage() {
   const c = t.credits;
   return (
     <div className="mx-auto max-w-5xl px-4 py-8">
-      <h1 className="text-2xl font-bold">{c.title}</h1>
+      <h1 className="text-3xl font-light">{c.title}</h1>
       <p className="mt-1 max-w-3xl text-sm text-slate-600">{c.intro}</p>
       <div className="card mt-6 overflow-x-auto">
         <table className="w-full min-w-[640px] text-sm">

@@ -17,7 +17,7 @@ export default function VehicleTypesPage() {
         {vehicleTypes.map((t) => (
           <section key={t.id} className="card overflow-hidden">
             <div className="flex items-center gap-4 border-b border-slate-100 p-4">
-              <VehicleArt category={t.id as CategoryId} color="#2f6bf0" className="h-14 w-24 rounded-lg" />
+              <VehicleArt category={t.id as CategoryId} color="#12644a" className="h-14 w-24 rounded-lg" />
               <div className="mr-auto">
                 <p className="font-semibold">{t.name}</p>
                 <p className="text-xs text-slate-500">{t.fields.length} attributes · {t.checklistItems}-point checklist · {t.listings} listings</p>

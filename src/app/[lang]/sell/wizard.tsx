@@ -31,7 +31,7 @@ export function SellWizard({ t, values, currency }: { t: Dictionary["sell"]; val
         {steps.map((s, i) => (
           <li key={s} className="flex flex-1 items-center gap-2">
             <span
-              className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-bold ${
+              className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold ${
                 i < step ? "bg-emerald-600 text-white" : i === step ? "bg-brand-600 text-white" : "bg-slate-200 text-slate-500"
               }`}
               aria-current={i === step ? "step" : undefined}
@@ -53,7 +53,7 @@ export function SellWizard({ t, values, currency }: { t: Dictionary["sell"]; val
                 {categories.filter((c) => c.enabled).map((c) => (
                   <button key={c.id} type="button" onClick={() => setCat(c.id)} aria-pressed={cat === c.id}
                     className={`overflow-hidden rounded-xl border-2 text-sm font-medium ${cat === c.id ? "border-brand-600" : "border-transparent bg-slate-50"}`}>
-                    <VehiclePhoto id={categoryPhoto[c.id]} category={c.id} color="#2f6bf0" alt="" sizes="200px" className="aspect-[16/9] w-full" />
+                    <VehiclePhoto id={categoryPhoto[c.id]} category={c.id} color="#12644a" alt="" sizes="200px" className="aspect-[16/9] w-full" />
                     <span className="block px-1 py-2">{values.category[c.id].label}</span>
                   </button>
                 ))}
@@ -137,7 +137,7 @@ export function SellWizard({ t, values, currency }: { t: Dictionary["sell"]; val
         {step === 4 && (
           <div className="text-center">
             <p className="text-sm text-slate-500">{t.estimate}</p>
-            <p className="mt-2 text-3xl font-bold">{money(currency, range[0])} – {money(currency, range[1])}</p>
+            <p className="mt-2 text-3xl font-semibold">{money(currency, range[0])} – {money(currency, range[1])}</p>
             {tradeIn && <p className="mt-1 text-sm text-emerald-700">{fmt(t.bonus, { amount: money(currency, Math.round(range[1] * 0.02)) })}</p>}
             <p className="mx-auto mt-3 max-w-md text-sm text-slate-600">
               {t.finalOffer}

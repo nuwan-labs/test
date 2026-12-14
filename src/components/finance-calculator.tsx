@@ -55,7 +55,7 @@ export function FinanceCalculator({
         </div>
         <div className="rounded-xl bg-brand-50 p-4">
           <p className="text-xs text-brand-700">{t.monthly}</p>
-          <p className="text-2xl font-bold text-brand-900">{money(currency, Math.round(emi))}</p>
+          <p className="text-2xl font-semibold text-brand-900">{money(currency, Math.round(emi))}</p>
           <p className="mt-1 text-xs text-slate-500">{fmt(t.note, { rate, n })}</p>
         </div>
       </div>

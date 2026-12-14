@@ -76,13 +76,13 @@ const questions = [
   "Accounting system to integrate (e.g. QuickBooks, Xero, local ERP) or invoices in-system only?",
   "Who signs off Sinhala & Tamil copy (native-speaker review, legal wording for finance/privacy text), and should the staff portal be translated too?",
   "Do workshops need offline inspection on tablets (poor connectivity at yards)?",
-  "Brand name, colours and logo (AutoNest + blue is a placeholder).",
+  "Brand name, colours and logo (Ratha + blue is a placeholder).",
 ];
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-24">
-      <h2 className="text-xl font-bold">{title}</h2>
+      <h2 className="text-2xl font-light">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -115,7 +115,7 @@ export default async function ArchitecturePage() {
         <p lang={lang} className="mb-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-900">{t.blueprint.notice}</p>
       )}
       <p className="text-sm font-semibold text-brand-600">Draft v0.1 · for discussion</p>
-      <h1 className="mt-1 text-3xl font-bold tracking-tight">System blueprint</h1>
+      <h1 className="mt-1 text-4xl font-light">System blueprint</h1>
       <p className="mt-2 max-w-3xl text-slate-600">
         Pre-owned vehicle dealership platform — bikes, three-wheelers and cars, built to add new vehicle types
         without code changes. One codebase serves the public website, the installable mobile app (PWA for
@@ -186,7 +186,7 @@ export default async function ArchitecturePage() {
           <ol className="grid gap-4 md:grid-cols-4">
             {roadmap.map(([p, d], i) => (
               <li key={p} className="card p-4">
-                <span className="grid size-7 place-items-center rounded-full bg-brand-600 text-xs font-bold text-white">{i}</span>
+                <span className="grid size-7 place-items-center rounded-full bg-brand-600 text-xs font-semibold text-white">{i}</span>
                 <p className="mt-3 font-semibold">{p}</p>
                 <p className="mt-1 text-sm text-slate-600">{d}</p>
               </li>

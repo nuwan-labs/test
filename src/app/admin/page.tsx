@@ -33,7 +33,7 @@ export default function Dashboard() {
         {kpis.map((k) => (
           <div key={k.t} className="card p-5">
             <p className="text-xs font-medium text-slate-500">{k.t}</p>
-            <p className="mt-1 text-2xl font-bold tracking-tight">{k.v}</p>
+            <p className="mt-1 text-2xl font-semibold tracking-tight">{k.v}</p>
             <p className="mt-1 flex items-center gap-1 text-xs">
               <span className={`flex items-center font-semibold ${k.up ? "text-emerald-700" : "text-amber-700"}`}>
                 {k.up ? <ArrowUpRight className="size-3.5" aria-hidden /> : <ArrowDownRight className="size-3.5" aria-hidden />}

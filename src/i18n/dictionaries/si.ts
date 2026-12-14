@@ -3,7 +3,7 @@ import type { Dictionary } from "./en";
 // සිංහල — machine-assisted draft; needs review by a native speaker before launch.
 const si: Dictionary = {
   meta: {
-    title: "AutoNest — සහතික කළ භාවිත කළ යතුරුපැදි, ත්‍රිරෝද රථ සහ මෝටර් රථ",
+    title: "Ratha — අවංකව පරීක්ෂා කළ භාවිත යතුරුපැදි, ත්‍රිරෝද රථ සහ මෝටර් රථ",
     description: "පරීක්ෂා කළ දෙවන අත යතුරුපැදි, ත්‍රිරෝද රථ සහ මෝටර් රථ මිලදී ගන්න, විකුණන්න සහ ලීසිං කරගන්න. UI මූලාකෘතිය.",
   },
   currency: "රු.",
@@ -16,7 +16,7 @@ const si: Dictionary = {
     saved: "සුරැකි වාහන",
     signIn: "පිවිසෙන්න",
     account: "ගිණුම",
-    homeAria: "AutoNest මුල් පිටුව",
+    homeAria: "Ratha මුල් පිටුව",
     mainAria: "ප්‍රධාන",
     appAria: "යෙදුම",
     language: "භාෂාව",
@@ -34,7 +34,8 @@ const si: Dictionary = {
     cookies: "කුකී මනාප",
     vuln: "ආරක්ෂක දෝෂයක් වාර්තා කරන්න",
     credits: "ඡායාරූප හිමිකම්",
-    disclaimer: "UI මූලාකෘතිය — ආදර්ශ දත්ත පමණි. © 2026 AutoNest (තාවකාලික වෙළඳ නාමය).",
+    brand: "සන්නාම පොත",
+    disclaimer: "UI මූලාකෘතිය — ආදර්ශ දත්ත පමණි. © 2026 Ratha (තාවකාලික නාමය).",
   },
   values: {
     category: {
@@ -92,12 +93,14 @@ const si: Dictionary = {
     health: "සෞඛ්‍යය",
   },
   card: {
+    checked: "පරීක්ෂිත",
     lease: "හෝ මසකට ~{amount} ලීසිං",
     photoAlt: "{title} — නියෝජිත ඡායාරූපය",
   },
   home: {
     heroChip: "ලක්ෂ්‍ය 150ක පරීක්ෂාව · දින 7ක හුවමාරුව",
-    heroTitle: "ඔබට විශ්වාස කළ හැකි භාවිත කළ වාහන.",
+    heroTitle: "භාවිත කළ වාහන.",
+    heroAccent: "අවංකව පරීක්ෂා කළ.",
     heroText: "සෑම වාහනයක්ම පරීක්ෂා කර, ලේඛන තහවුරු කර, විනිවිද පෙනෙන ලෙස මිල නියම කර ඇත. පැය 24කින් ලීසිං අනුමැතිය.",
     searchLabel: "වාහන සොයන්න",
     searchPlaceholder: "“Aqua 2017” හෝ “Bajaj RE” ලෙස සොයන්න",
@@ -111,7 +114,7 @@ const si: Dictionary = {
     featured: "මෙම සතියේ විශේෂ",
     featuredSub: "තෝරාගත්, සහතික කළ, වහාම රැගෙන යා හැකි වාහන.",
     browse: "තොගය බලන්න",
-    why: "AutoNest වෙතින් මිලදී ගන්නේ ඇයි",
+    why: "Ratha වෙතින් මිලදී ගන්නේ ඇයි",
     props: [
       { t: "ලක්ෂ්‍ය 150ක පරීක්ෂාව", d: "එන්ජිම, චැසිය, විදුලි පද්ධතිය සහ හයිබ්‍රිඩ් බැටරි සෞඛ්‍යය — සෑම දැන්වීමකටම සම්පූර්ණ වාර්තාවක්." },
       { t: "තහවුරු කළ ලේඛන", d: "ලියාපදිංචි සහතිකය (CR), ආදායම් බලපත්‍රය, රක්ෂණය සහ හිමිකාරිත්ව ඉතිහාසය දැන්වීමට පෙර පරීක්ෂා කෙරේ." },
@@ -356,7 +359,7 @@ const si: Dictionary = {
     cta: "පවතින වාහන බලන්න",
   },
   pwa: {
-    title: "AutoNest යෙදුම ලබාගන්න",
+    title: "Ratha යෙදුම ලබාගන්න",
     ios: "Safari හි Share බොත්තම තට්ටු කර, “Add to Home Screen” තෝරන්න. නොබැඳිව ක්‍රියා කරයි, මිල අඩුවීම් ඇඟවීම් සමඟ.",
     other: "Android, iOS හෝ පරිගණකයේ ස්ථාපනය කරන්න — app store අවශ්‍ය නැත. සුරැකි සෙවුම්, නොබැඳි බ්‍රවුස් කිරීම සහ මිල අඩුවීම් ඇඟවීම්.",
     install: "යෙදුම ස්ථාපනය කරන්න",

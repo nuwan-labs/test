@@ -22,9 +22,9 @@ export default async function AccountPage() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="flex flex-wrap items-center gap-4">
-        <div className="grid size-14 place-items-center rounded-full bg-brand-600 text-xl font-bold text-white">KP</div>
+        <div className="grid size-14 place-items-center rounded-full bg-brand-600 text-xl font-semibold text-white">KP</div>
         <div className="mr-auto">
-          <h1 className="text-2xl font-bold">{fmt(t.hi, { name: "Kasun" })}</h1>
+          <h1 className="text-3xl font-light">{fmt(t.hi, { name: "Kasun" })}</h1>
           <p className="text-sm text-slate-500">+94 77 ••• 4412 · {t.verified}</p>
         </div>
         <Link href={href(lang, "/vehicles")} className="btn-secondary">{t.browse}</Link>

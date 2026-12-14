@@ -20,7 +20,7 @@ export default async function FinancePage() {
   const t = all.finance;
   return (
     <div className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-2xl font-bold">{t.title}</h1>
+      <h1 className="text-3xl font-light">{t.title}</h1>
       <p className="text-sm text-slate-500">{t.subtitle}</p>
       <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_380px]">
         <div className="min-w-0 space-y-6">
